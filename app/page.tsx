@@ -5,7 +5,7 @@ export default function Home() {
   const [message, setMessage] = useState("Start your AI-powered interview");
   const [name, setName] = useState("");
   const [started, setStarted] = useState(false);
-  const [answers, setAnswers] = useState([]);
+  const [answers, setAnswers] = useState<string[]>([]);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [finished, setFinished] = useState(false);
   const [role, setRole] = useState("frontend");
