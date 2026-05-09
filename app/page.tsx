@@ -1,5 +1,11 @@
 "use client";
 import { useState, useEffect } from "react";
+declare global{
+  interface window{
+    SpeechRecognition: any;
+    webkitSpeechRecognition: any;
+  }
+}
 
 export default function Home() {
   const [message, setMessage] = useState("Start your AI-powered interview");
@@ -11,7 +17,7 @@ export default function Home() {
   const [role, setRole] = useState("frontend");
 
   const roles = {
-    frontend: [
+    frontend:[
       "What is React?",
       "Explain useState hook",
       "What is virtual DOM?"
@@ -23,9 +29,9 @@ export default function Home() {
     ]
   };
 
-  const score = answers.filter(a => a.trim() !== "").length * 10;
+  const score = answers.filter((a: string) => a.trim() !== "").length * 10;
 
-  function speak(text) {
+  function speak(text: string) {
     window.speechSynthesis.cancel();
     const speech = new SpeechSynthesisUtterance(text);
     speech.lang = "en-US";
