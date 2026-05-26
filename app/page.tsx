@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 
 declare global {
-  interface Window {                          // ✅ Capital W
+  interface Window {
     SpeechRecognition: any;
     webkitSpeechRecognition: any;
   }
@@ -15,23 +15,23 @@ export default function Home() {
   const [answers, setAnswers] = useState<string[]>([]);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [finished, setFinished] = useState(false);
-  const [role, setRole] = useState<"frontend" | "backend">("frontend"); // ✅ typed
+  const [role, setRole] = useState<"frontend" | "backend">("frontend");
 
-  const roles = {
+  const roles: Record<"frontend" | "backend", string[]> = {
     frontend: ["What is React?", "Explain useState hook", "What is virtual DOM?"],
     backend: ["What is API?", "What is REST?", "Explain Node.js"],
   };
 
   const score = answers.filter((a: string) => a.trim() !== "").length * 10;
 
-  function speak(text: string) {
+  function speak(text: string): void {
     window.speechSynthesis.cancel();
     const speech = new SpeechSynthesisUtterance(text);
     speech.lang = "en-US";
     window.speechSynthesis.speak(speech);
   }
 
-  function startListening() {
+  function startListening(): void {
     const SpeechRecognition =
       window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) return;
@@ -41,7 +41,7 @@ export default function Home() {
     recognition.start();
 
     recognition.onresult = (event: any) => {
-      const speechText = event.results[0][0].transcript;
+      const speechText: string = event.results[0][0].transcript;
       setAnswers((prev) => {
         const updated = [...prev, speechText];
         if (currentQuestion < roles[role].length - 1) {
@@ -56,7 +56,7 @@ export default function Home() {
 
   useEffect(() => {
     if (started && !finished) {
-      const q = roles[role][currentQuestion];
+      const q: string = roles[role][currentQuestion];
       speak(q);
       const timer = setTimeout(() => {
         startListening();
@@ -65,7 +65,7 @@ export default function Home() {
     }
   }, [currentQuestion, started]);
 
-  function handleReset() {
+  function handleReset(): void {
     setStarted(false);
     setName("");
     setAnswers([]);
@@ -93,7 +93,6 @@ export default function Home() {
               </div>
             ))}
           </div>
-          {/* ✅ Removed // hello */}
           <div className="flex justify-center mt-10">
             <button
               onClick={handleReset}
@@ -112,7 +111,9 @@ export default function Home() {
       <div className="min-h-screen flex items-center justify-center px-6 bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-700">
         <div className="w-full max-w-3xl bg-white/10 backdrop-blur-xl p-14 rounded-3xl shadow-2xl border border-white/20 text-white text-center space-y-6">
           <h1 className="text-4xl font-bold">Welcome {name} 👋</h1>
-          <p className="text-gray-200">Question {currentQuestion + 1} / {roles[role].length}</p>
+          <p className="text-gray-200">
+            Question {currentQuestion + 1} / {roles[role].length}
+          </p>
           <div className="w-full bg-white/20 h-2 rounded-full">
             <div
               className="bg-green-400 h-2 rounded-full transition-all"
@@ -140,7 +141,7 @@ export default function Home() {
         />
         <select
           value={role}
-          onChange={(e) => setRole(e.target.value as "frontend" | "backend")} // ✅ cast
+          onChange={(e) => setRole(e.target.value as "frontend" | "backend")}
           className="w-full px-5 py-4 rounded-xl bg-white/20 text-white"
         >
           <option value="frontend">Frontend</option>
